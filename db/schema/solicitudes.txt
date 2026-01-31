@@ -1,0 +1,59 @@
+#Registro de usuario
+curl -X POST http://localhost:3000/auth/register `
+ -H "Content-Type: application/x-www-form-urlencoded" `
+  -d '{
+        "email": "nuevo@softjobs.com",
+        "password": "password123",
+        "rol": "usuario",
+        "lenguage": "español"
+        }'
+
+#respuesta
+{
+    "mensaje": "Usuario registrado exitosamente",
+    "usuario": {
+        "links": [
+            {
+                "href": "http://localhost:3000/api/usuarios/3",
+                "rel": "self"
+            }
+        ]
+    },
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZW1haWwiOiJudWV2b0Bzb2Z0am9icy5jb20iLCJyb2wiOiJ1c3VhcmlvIiwiaWF0IjoxNzY5ODk3MjA5LCJleHAiOjE3Njk5ODM2MDl9.gco-6Nwy0qfcJ7NEwBqBkcjX6FGB_x1fG_BFqXKwZlE"
+}
+
+
+
+# Login de usuario
+curl -X POST http://localhost:3000/auth/login `
+  -H "Content-Type: application/json" `
+  -d '{"email":"nuevo@softjobs.com","password":"password123"}'
+
+#respuesta
+{
+    "mensaje": "Login exitoso",
+    "usuario": {
+        "id": 3,
+        "email": "nuevo@softjobs.com",
+        "rol": "usuario",
+        "lenguage": "español"
+    },
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZW1haWwiOiJudWV2b0Bzb2Z0am9icy5jb20iLCJyb2wiOiJ1c3VhcmlvIiwiaWF0IjoxNzY5ODk3NTA1LCJleHAiOjE3Njk5ODM5MDV9.14o7sgCWGA7iN0RUQ9H30cF6rphKljApmQOCcoJ8RLQ"
+}
+
+# Copiar el token de la respuesta
+# Luego ejecutar:
+
+curl -X GET http://localhost:3000/auth/profile `
+  -H "Authorization: Bearer {PEGA_TU_TOKEN_AQUI}"
+
+#respuesta
+
+{
+    "mensaje": "Perfil obtenido exitosamente",
+    "usuario": {
+        "id": 3,
+        "email": "nuevo@softjobs.com",
+        "rol": "usuario"
+    }
+}

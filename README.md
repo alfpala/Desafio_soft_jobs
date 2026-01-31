@@ -1,2 +1,3 @@
-# Desafio_soft_jobs
-Autenticación y Autorización de usuarios con JWT
+# SoftJobs Backend
+
+Backend para la gestión de usuarios en la plataforma SoftJobs.

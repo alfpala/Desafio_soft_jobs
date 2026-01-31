@@ -1,0 +1,61 @@
+{
+  "info": {
+    "name": "SoftJobs API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Registrar Usuario",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/usuarios"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"test@test.com\", \"password\": \"123456\", \"rol\": \"developer\", \"lenguage\": \"js\"}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/login"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"test@test.com\", \"password\": \"123456\"}"
+        }
+      }
+    },
+    {
+      "name": "Perfil",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/usuarios"
+        }
+      }
+    }
+  ]
+}
